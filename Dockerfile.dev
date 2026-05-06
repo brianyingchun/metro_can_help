@@ -1,0 +1,19 @@
+FROM golang:1.25-alpine
+
+# 安裝基本工具
+RUN apk add --no-cache git
+
+# 安裝 Air (這是在 Docker 裡面跑的)
+RUN go install github.com/air-verse/air@latest
+
+WORKDIR /app
+
+# 複製依賴檔並下載
+COPY go.mod go.sum* ./
+RUN go mod download
+
+# 複製專案其餘部分
+COPY . .
+
+EXPOSE 8080
+CMD ["air"]

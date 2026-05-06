@@ -1,0 +1,13 @@
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: gin-dev-container
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+    environment:
+      - GIN_MODE=debug

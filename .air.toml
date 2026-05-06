@@ -1,0 +1,13 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/main ./main.go"
+  bin = "./tmp/main"
+  include_dir = ["controller", "router", "src"]
+  exclude_dir = ["asset", "tmp", "vendor"]
+  include_ext = ["go", "yaml", "toml"]
+  delay = 1000
+
+[log]
+  time = true
